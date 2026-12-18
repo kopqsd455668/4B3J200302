@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>台灣製造所 Taiwan Makers｜找到台灣好製造，讓創意真正被實現</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 頂部導覽列 -->
+    <header class="navbar">
+        <div class="container nav-inner">
+            <a href="#home" class="logo">
+                <span class="logo-en">TAIWAN MAKERS</span>
+                <span class="logo-zh">台灣製造所</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#explore">廠商探索</a>
+                <a href="#map">台灣製造地圖</a>
+                <a href="#favorites">收藏清單 <span id="fav-count" class="badge">0</span></a>
+                <a href="#join" class="btn-nav">廠商進駐</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 首頁主視覺 + 搜尋入口 -->
+    <section id="home" class="hero">
+        <div class="container">
+            <p class="hero-tag">★ 台灣在地製造資源媒合平台</p>
+            <h1>找到台灣好製造<br>讓創意真正被實現。</h1>
+            <p class="hero-sub">串聯全台工廠、加工廠、印刷廠與特色工作室，支援學生專題、個人創作者與品牌開發。</p>
+
+            <!-- 核心搜尋欄 -->
+            <form id="hero-search-form" class="search-box">
+                <input type="text" id="search-input" placeholder="輸入商品、材料或加工（例如：貼紙、帆布袋、壓克力、陶瓷...）">
+                <button type="submit" class="btn-primary">開始搜尋</button>
+            </form>
+
+            <!-- 快速分類按鈕 -->
+            <div class="quick-tags">
+                <span>熱門搜尋：</span>
+                <button type="button" class="tag-btn" data-keyword="紙製品">紙盒印刷</button>
+                <button type="button" class="tag-btn" data-keyword="帆布袋">帆布袋</button>
+                <button type="button" class="tag-btn" data-keyword="壓克力">壓克力立牌</button>
+                <button type="button" class="tag-btn" data-keyword="陶瓷">手作陶瓷</button>
+                <button type="button" class="tag-btn" data-keyword="徽章">金屬徽章</button>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <!-- 商品類型分類 -->
+        <section class="block">
+            <h2 class="section-title">01｜想製作什麼商品？</h2>
+            <p class="section-desc">不必先懂工廠專業術語，直接從想製作的商品類型開始找廠商。</p>
+            <div id="category-grid" class="category-grid">
+                <button type="button" class="cat-card active" data-category="全部">
+                    <span class="cat-icon">★</span>
+                    <strong>全部商品</strong>
+                    <small>瀏覽所有廠商</small>
+                </button>
+                <button type="button" class="cat-card" data-category="紙製品">
+                    <span class="cat-icon">▤</span>
+                    <strong>紙製品</strong>
+                    <small>明信片、貼紙、筆記本</small>
+                </button>
+                <button type="button" class="cat-card" data-category="服飾布料">
+                    <span class="cat-icon">⬒</span>
+                    <strong>服飾布料</strong>
+                    <small>T 恤、帆布袋、刺繡</small>
+                </button>
+                <button type="button" class="cat-card" data-category="金屬製品">
+                    <span class="cat-icon">◆</span>
+                    <strong>金屬製品</strong>
+                    <small>徽章、鑰匙圈、配件</small>
+                </button>
+                <button type="button" class="cat-card" data-category="塑膠製品">
+                    <span class="cat-icon">◇</span>
+                    <strong>塑膠製品</strong>
+                    <small>壓克力吊飾、立牌</small>
+                </button>
+                <button type="button" class="cat-card" data-category="陶瓷製品">
+                    <span class="cat-icon">◰</span>
+                    <strong>陶瓷製品</strong>
+                    <small>杯具、餐盤、擺飾</small>
+                </button>
+                <button type="button" class="cat-card" data-category="木製商品">
+                    <span class="cat-icon">▣</span>
+                    <strong>木製商品</strong>
+                    <small>木牌、家具、文具</small>
+                </button>
+                <button type="button" class="cat-card" data-category="包裝製作">
+                    <span class="cat-icon">⊞</span>
+                    <strong>包裝製作</strong>
+                    <small>禮盒、彩盒、紙袋</small>
+                </button>
+            </div>
+        </section>
+
+        <!-- 台灣製造地圖 / 互動 SVG 地圖 + 廠商連結 -->
+        <section id="map" class="block">
+            <h2 class="section-title">02｜台灣產地地圖</h2>
+            <p class="section-desc">點擊地圖上的紅色像素地標，或切換下方區域按鈕，即可查看各區製造商連結與介紹。</p>
+            <div class="region-bar">
+                <button type="button" class="region-btn active" data-region="全部">全台地區</button>
+                <button type="button" class="region-btn" data-region="北部">北部（北北基桃竹宜）</button>
+                <button type="button" class="region-btn" data-region="中部">中部（中彰投苗雲）</button>
+                <button type="button" class="region-btn" data-region="南部">南部（嘉南高屏）</button>
+                <button type="button" class="region-btn" data-region="東部">東部（花蓮、台東）</button>
+                <button type="button" class="region-btn" data-region="離島">離島（澎湖、金門、連江）</button>
+            </div>
+
+            <div class="taiwan-map-layout">
+                <!-- 左側：像素風 SVG 台灣地圖 -->
+                <div class="map-canvas">
+                    <svg viewBox="0 0 280 420" class="taiwan-svg" aria-label="台灣製造地圖">
+                        <path class="tw-island" d="
+                            M185,35 L205,40 L215,65 L200,105 L195,145
+                            L182,190 L165,245 L148,295 L132,340 L122,368
+                            L112,362 L102,330 L85,295 L72,250 L70,205
+                            L82,165 L105,125 L130,85 L155,52 Z" />
+                        <rect class="tw-island-sm" x="28" y="218" width="14" height="14" />
+                        <rect class="tw-island-sm" x="20" y="138" width="14" height="12" />
+                        <rect class="tw-island-sm" x="108" y="22" width="12" height="10" />
+
+                        <g id="map-pins">
+                            <g class="map-pin" data-region="北部" transform="translate(178, 72)">
+                                <rect x="-10" y="-10" width="20" height="20" class="pin-box" />
+                                <text y="5" text-anchor="middle" class="pin-num">3</text>
+                                <text x="18" y="5" class="pin-label">北部</text>
+                            </g>
+                            <g class="map-pin" data-region="中部" transform="translate(120, 175)">
+                                <rect x="-10" y="-10" width="20" height="20" class="pin-box" />
+                                <text y="5" text-anchor="middle" class="pin-num">1</text>
+                                <text x="-48" y="5" class="pin-label">中部</text>
+                            </g>
+                            <g class="map-pin" data-region="南部" transform="translate(105, 290)">
+                                <rect x="-10" y="-10" width="20" height="20" class="pin-box" />
+                                <text y="5" text-anchor="middle" class="pin-num">2</text>
+                                <text x="-48" y="5" class="pin-label">南部</text>
+                            </g>
+                            <g class="map-pin" data-region="東部" transform="translate(172, 232)">
+                                <rect x="-10" y="-10" width="20" height="20" class="pin-box" />
+                                <text y="5" text-anchor="middle" class="pin-num">0</text>
+                                <text x="18" y="5" class="pin-label">東部</text>
+                            </g>
+                            <g class="map-pin" data-region="離島" transform="translate(35, 225)">
+                                <rect x="-9" y="-9" width="18" height="18" class="pin-box" />
+                                <text y="4" text-anchor="middle" class="pin-num">0</text>
+                                <text y="24" text-anchor="middle" class="pin-label">離島</text>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+
+                <!-- 右側：該區域廠商連結清單 -->
+                <div class="map-sidebar">
+                    <h3 id="map-panel-title">全台廠商直達連結</h3>
+                    <ul id="map-maker-links" class="map-link-list"></ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 廠商探索列表 -->
+        <section id="explore" class="block">
+            <div class="explore-header">
+                <div>
+                    <h2 class="section-title">03｜廠商探索</h2>
+                    <p class="section-desc">目前篩選出 <strong id="result-count">0</strong> 間製造廠商（示範資料）</p>
+                </div>
+                <div class="filter-controls">
+                    <label class="check-box">
+                        <input type="checkbox" id="filter-small-moq"> 僅顯示可小量製作
+                    </label>
+                    <label class="check-box">
+                        <input type="checkbox" id="filter-sample"> 僅顯示可打樣
+                    </label>
+                    <button type="button" id="reset-filters" class="btn-secondary">重設條件</button>
+                </div>
+            </div>
+
+            <div id="maker-grid" class="maker-grid"></div>
+        </section>
+
+        <!-- 收藏清單與比較 -->
+        <section id="favorites" class="block">
+            <h2 class="section-title">04｜我的收藏清單</h2>
+            <p class="section-desc">將感興趣的廠商加入收藏，方便整理候選名單與後續詢價。</p>
+            <div id="favorites-container" class="favorites-empty">
+                目前尚未收藏任何廠商，點擊廠商卡片上的「☆ 收藏」即可加入！
+            </div>
+        </section>
+
+        <!-- 廠商進駐申請 -->
+        <section id="join" class="block">
+            <h2 class="section-title">05｜廠商進駐申請</h2>
+            <p class="section-desc">你是台灣的工廠、工作室或特色製造商嗎？歡迎免費登錄，讓更多創作者找到你。</p>
+            <form id="join-form" class="join-form">
+                <div class="form-row">
+                    <label>
+                        廠商 / 工作室名稱 *
+                        <input type="text" required placeholder="例如：好日子印刷工作室">
+                    </label>
+                    <label>
+                        所在地區 *
+                        <select required>
+                            <option value="">請選擇地區</option>
+                            <option>北部</option>
+                            <option>中部</option>
+                            <option>南部</option>
+                            <option>東部</option>
+                            <option>離島</option>
+                        </select>
+                    </label>
+                </div>
+                <div class="form-row">
+                    <label>
+                        主要製作商品類型 *
+                        <select required>
+                            <option value="">請選擇分類</option>
+                            <option>紙製品</option>
+                            <option>服飾布料</option>
+                            <option>金屬製品</option>
+                            <option>塑膠製品</option>
+                            <option>陶瓷製品</option>
+                            <option>木製商品</option>
+                            <option>包裝製作</option>
+                        </select>
+                    </label>
+                    <label>
+                        最低訂購量（MOQ）
+                        <input type="text" placeholder="例如：50 件起 / 可單件打樣">
+                    </label>
+                </div>
+                <label>
+                    聯絡信箱 / 官方網站 *
+                    <input type="text" required placeholder="例如：hello@example.tw">
+                </label>
+                <button type="submit" class="btn-primary">送出進駐申請</button>
+                <p id="join-msg" class="form-msg"></p>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- 廠商詳細資料彈窗 (Modal) -->
+    <div id="maker-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-backdrop" id="modal-backdrop"></div>
+        <div class="modal-content">
+            <button type="button" id="modal-close" class="modal-close" aria-label="關閉視窗">✕</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- 頁尾 -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div>
+                <strong>台灣製造所 Taiwan Makers</strong>
+                <p>找到台灣好製造，讓創意真正被實現。</p>
+            </div>
+            <p class="footer-note">※ 本站價格、MOQ 與交期皆為示範資料，實際合作條件請以各廠商報價為準。</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
